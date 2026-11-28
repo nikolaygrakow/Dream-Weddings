@@ -5,7 +5,7 @@ from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
 from weddings.forms import WeddingCreateForm, WeddingEditForm, WeddingDeleteForm, ReviewForm, RealWeddingForm, \
-    RealWeddingDeleteForm, GalleryImageForm
+    GalleryImageForm
 from weddings.models import Wedding, Review, RealWedding, GalleryImage
 
 
@@ -154,7 +154,6 @@ class RealWeddingEditView(LoginRequiredMixin, PermissionRequiredMixin, UpdateVie
 
 class RealWeddingDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
     model = RealWedding
-    form_class = RealWeddingDeleteForm
     template_name = 'weddings/real-wedding-delete.html'
     permission_required = 'weddings.delete_realwedding'
     success_url = reverse_lazy('weddings:real-wedding-list')

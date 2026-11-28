@@ -4,8 +4,9 @@ from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
-from weddings.forms import WeddingCreateForm, WeddingEditForm, WeddingDeleteForm, ReviewForm
-from weddings.models import Wedding, Review
+from weddings.forms import WeddingCreateForm, WeddingEditForm, WeddingDeleteForm, ReviewForm, RealWeddingForm, \
+    RealWeddingDeleteForm, GalleryImageForm
+from weddings.models import Wedding, Review, RealWedding, GalleryImage
 
 
 class WeddingListView(ListView):
@@ -114,4 +115,74 @@ class ReviewDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
         return reverse_lazy(
             'weddings:details',
             kwargs={'pk': self.object.wedding.pk}
+        )
+
+class RealWeddingListView(ListView):
+    model = RealWedding
+    template_name = 'weddings/real-wedding-list.html'
+    context_object_name = 'real_weddings'
+    ordering = ['-wedding_date']
+
+class RealWeddingDetailView(DetailView):
+    model = RealWedding
+    template_name = 'weddings/real-wedding-details.html'
+    context_object_name = 'real_wedding'
+
+class RealWeddingCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    model = RealWedding
+    form_class = RealWeddingForm
+    template_name = 'weddings/real-wedding-create.html'
+    permission_required = 'weddings.add_realwedding'
+
+    def get_success_url(self):
+        return reverse_lazy(
+            'weddings:real-wedding-details',
+            kwargs={'pk': self.object.pk}
+        )
+
+class RealWeddingEditView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
+    model = RealWedding
+    form_class = RealWeddingForm
+    template_name = 'weddings/real-wedding-edit.html'
+    permission_required = 'weddings.change_realwedding'
+
+    def get_success_url(self):
+        return reverse_lazy(
+            'weddings:real-wedding-details',
+            kwargs={'pk': self.object.pk}
+        )
+
+class RealWeddingDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
+    model = RealWedding
+    form_class = RealWeddingDeleteForm
+    template_name = 'weddings/real-wedding-delete.html'
+    permission_required = 'weddings.delete_realwedding'
+    success_url = reverse_lazy('weddings:real-wedding-list')
+
+class GalleryImageCreateView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    model = GalleryImage
+    form_class = GalleryImageForm
+    template_name = 'weddings/gallery-image-create.html'
+    permission_required = 'weddings.add_galleryimage'
+
+    def form_valid(self, form):
+        real_wedding = get_object_or_404(RealWedding, pk=self.kwargs['pk'])
+        form.instance.real_wedding = real_wedding
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        return reverse_lazy(
+            'weddings:real-wedding-details',
+            kwargs={'pk': self.object.real_wedding.pk}
+        )
+
+class GalleryImageDeleteView(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
+    model = GalleryImage
+    template_name = 'weddings/gallery-image-delete.html'
+    permission_required = 'weddings.delete_galleryimage'
+
+    def get_success_url(self):
+        return reverse_lazy(
+            'weddings:real-wedding-details',
+            kwargs={'pk': self.object.real_wedding.pk}
         )

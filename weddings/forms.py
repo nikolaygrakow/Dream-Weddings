@@ -93,6 +93,18 @@ class RealWeddingForm(CategorizedServicesMixin, forms.ModelForm):
         }
 
 
+class RealWeddingDeleteForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for field in self.fields.values():
+            field.disabled = True
+
+    class Meta:
+        model = RealWedding
+        fields = ['bride_name', 'groom_name', 'description', 'wedding_date', 'location']
+
+
 class GalleryImageForm(forms.ModelForm):
     class Meta:
         model = GalleryImage

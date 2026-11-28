@@ -15,4 +15,15 @@ urlpatterns = [
         path('edit/', views.ReviewEditView.as_view(), name='review-edit'),
         path('delete/', views.ReviewDeleteView.as_view(), name='review-delete'),
     ])),
+    path('real-weddings/', include([
+        path('', views.RealWeddingListView.as_view(), name='real-wedding-list'),
+        path('create/', views.RealWeddingCreateView.as_view(), name='real-wedding-create'),
+        path('<int:pk>/', include([
+            path('', views.RealWeddingDetailView.as_view(), name='real-wedding-details'),
+            path('edit/', views.RealWeddingEditView.as_view(), name='real-wedding-edit'),
+            path('delete/', views.RealWeddingDeleteView.as_view(), name='real-wedding-delete'),
+            path('gallery/add/', views.GalleryImageCreateView.as_view(), name='gallery-image-create'),
+        ])),
+    ])),
+    path('gallery/<int:pk>/delete/', views.GalleryImageDeleteView.as_view(), name='gallery-image-delete'),
 ]

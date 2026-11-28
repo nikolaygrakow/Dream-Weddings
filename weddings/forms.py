@@ -1,8 +1,8 @@
 from django import forms
 
-from services.choices import ServiceCategoryChoices
 from services.models import Service
-from weddings.models import Wedding, Review
+from weddings.mixins import CategorizedServicesMixin
+from weddings.models import Wedding, Review, RealWedding, GalleryImage
 
 
 class WeddingBaseForm(forms.ModelForm):
@@ -33,15 +33,7 @@ class WeddingImageValidationForm(WeddingBaseForm):
 
         return cleaned_data
 
-class WeddingServicesForm(WeddingImageValidationForm):
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.selected_services = [str(pk) for pk in self['services'].value() or []]
-        self.grouped_services = {}
-
-        for value, _ in ServiceCategoryChoices.choices:
-            self.grouped_services[value] = Service.objects.filter(category=value)
-
+class WeddingServicesForm(CategorizedServicesMixin, WeddingImageValidationForm):
 
     services = forms.ModelMultipleChoiceField(
         queryset=Service.objects.all(),
@@ -84,3 +76,24 @@ class ReviewForm(forms.ModelForm):
                 'required': 'Please select a rating from 1 to 5 stars.',
             },
         }
+
+
+class RealWeddingForm(CategorizedServicesMixin, forms.ModelForm):
+    services = forms.ModelMultipleChoiceField(
+        queryset=Service.objects.all(),
+        widget=forms.CheckboxSelectMultiple,
+        required=False,
+    )
+
+    class Meta:
+        model = RealWedding
+        fields = ['bride_name', 'groom_name', 'description', 'wedding_date', 'location', 'services']
+        widgets = {
+            'wedding_date': forms.DateInput(format='%Y-%m-%d', attrs={'type': 'date'}),
+        }
+
+
+class GalleryImageForm(forms.ModelForm):
+    class Meta:
+        model = GalleryImage
+        fields = ['image']

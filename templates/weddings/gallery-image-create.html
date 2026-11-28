@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Gallery Photo | Dream Weddings{% endblock %}
+
+{% block content %}
+
+    <section class="wedding-form-section">
+
+        <div class="wedding-form-header">
+            <span class="wedding-form-label">CAPTURE THE MOMENT</span>
+            <h1>Add a Wedding Photo</h1>
+            <p>
+                Every photograph tells a story.
+                Add another beautiful memory to the wedding gallery.
+            </p>
+        </div>
+
+        <div class="wedding-form-container">
+
+            <div class="wedding-form-intro">
+                <span>THE WEDDING GALLERY</span>
+                <h2>Beautiful Memories</h2>
+                <p>Select a photograph to upload to the gallery.</p>
+            </div>
+
+            <form method="POST"
+                  enctype="multipart/form-data"
+                  class="wedding-form"
+                  novalidate>
+
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+                {% for field in form %}
+
+                    <p>
+                        {{ field.label_tag }}
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <span class="helptext">{{ field.help_text }}</span>
+                        {% endif %}
+
+                        {{ field.errors }}
+                    </p>
+
+                {% endfor %}
+
+                <div class="wedding-form-actions">
+
+                    <button type="submit" class="wedding-form-submit">
+                        UPLOAD PHOTO →
+                    </button>
+
+                    <a href="{% url 'weddings:real-wedding-details' view.kwargs.pk %}"
+                       class="wedding-form-cancel">
+                        CANCEL
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+{% endblock %}

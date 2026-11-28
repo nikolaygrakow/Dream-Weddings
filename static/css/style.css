@@ -3580,3 +3580,274 @@ a.management-action-link:hover {
     text-align: center;
     margin-bottom: 30px;
 }
+
+/* ========================================
+   REAL WEDDINGS
+======================================== */
+
+.real-wedding-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    background-color: #EDE6DC;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #A48B70;
+    text-align: center;
+    padding: 25px;
+}
+
+.real-wedding-placeholder i {
+    font-size: 48px;
+}
+
+.real-wedding-placeholder span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+}
+
+.real-wedding-location {
+    font-size: 14px;
+    color: #777;
+    margin: 12px 0 8px;
+}
+
+.real-wedding-location i {
+    color: #A48B70;
+    margin-right: 5px;
+}
+
+.real-wedding-date {
+    font-size: 13px;
+    color: #A48B70;
+    margin-bottom: 24px;
+}
+
+
+/* ========================================
+   REAL WEDDING GALLERY
+======================================== */
+
+.real-wedding-gallery {
+    max-width: 1200px;
+    margin: 70px auto 0;
+    padding-top: 50px;
+    border-top: 1px solid #E8E0D5;
+}
+
+.real-gallery-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.real-gallery-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    color: #302A26;
+    margin: 12px 0;
+}
+
+.real-gallery-heading p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.8;
+}
+
+.real-gallery-add {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.real-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.real-gallery-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E0D5;
+    overflow: hidden;
+}
+
+.real-gallery-card > a {
+    display: block;
+    overflow: hidden;
+}
+
+.real-gallery-card img {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.real-gallery-card:hover img {
+    transform: scale(1.04);
+}
+
+.real-gallery-actions {
+    padding: 16px;
+    text-align: center;
+}
+
+.real-gallery-delete-btn,
+.real-gallery-delete-btn:visited {
+    color: #AC5D5D;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.real-gallery-delete-btn:hover {
+    color: #873E3E;
+}
+
+.real-gallery-delete-btn i {
+    margin-right: 5px;
+}
+
+.real-gallery-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px 20px;
+    background-color: #FAF8F5;
+    border: 1px solid #E8E0D5;
+    color: #777;
+}
+
+.real-gallery-empty i {
+    display: block;
+    font-size: 38px;
+    color: #A48B70;
+    margin-bottom: 15px;
+}
+
+.real-gallery-empty p {
+    font-size: 14px;
+}
+
+
+/* ========================================
+   REAL WEDDING SERVICES FORM
+======================================== */
+
+.real-wedding-services {
+    margin: 30px 0;
+    padding-top: 25px;
+    border-top: 1px solid #E8E0D5;
+}
+
+.real-wedding-services h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: #302A26;
+    margin-bottom: 10px;
+}
+
+.real-wedding-services > p {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.real-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.real-services-category {
+    background-color: #FAF8F5;
+    border: 1px solid #E8E0D5;
+    padding: 20px;
+}
+
+.real-services-category h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: #A48B70;
+    margin-bottom: 15px;
+}
+
+.real-services-category p {
+    font-size: 12px;
+    color: #999;
+}
+
+.wedding-form .real-service-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.wedding-form .real-service-option input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    accent-color: #A48B70;
+}
+
+
+/* ========================================
+   GALLERY DELETE
+======================================== */
+
+.gallery-delete-preview {
+    max-width: 450px;
+    margin: 25px auto;
+    overflow: hidden;
+    border: 1px solid #E8E0D5;
+}
+
+.gallery-delete-preview img {
+    display: block;
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+}
+
+
+/* ========================================
+   REAL WEDDINGS RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+
+    .real-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .real-gallery-grid,
+    .real-services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .real-gallery-heading h2 {
+        font-size: 34px;
+    }
+
+    .real-gallery-card img {
+        height: 240px;
+    }
+
+    .real-wedding-gallery {
+        margin-top: 40px;
+    }
+
+}

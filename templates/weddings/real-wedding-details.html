@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ real_wedding }} | Dream Weddings{% endblock %}
+
+{% block content %}
+
+    <section class="wedding-detail-section">
+
+        <div class="wedding-detail-heading">
+            <span class="section-subtitle">A BEAUTIFUL LOVE STORY</span>
+            <h1>{{ real_wedding }}</h1>
+
+            <p>
+                {{ real_wedding.location }} ·
+                {{ real_wedding.wedding_date|date:"F j, Y" }}
+            </p>
+        </div>
+
+        <div class="wedding-detail-layout">
+
+            <div class="wedding-detail-image">
+
+                {% with cover=real_wedding.gallery_images.first %}
+                    {% if cover %}
+                        <img src="{{ cover.image.url }}"
+                             alt="{{ real_wedding }}">
+                    {% else %}
+                        <div class="real-wedding-placeholder">
+                            <i class="bi bi-heart"></i>
+                            <span>Beautiful moments coming soon</span>
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+            </div>
+
+            <div class="wedding-detail-info">
+
+                <h2>Their Wedding Story</h2>
+
+                <div class="wedding-detail-description">
+                    {{ real_wedding.description|linebreaksbr }}
+                </div>
+
+                <div class="wedding-detail-services">
+
+                    <h3>Wedding Services</h3>
+
+                    <div class="wedding-service-tags">
+
+                        {% for service in real_wedding.services.all %}
+                            <span class="wedding-service-tag">
+                            {{ service }}
+                        </span>
+                        {% empty %}
+                            <p class="wedding-no-services">
+                                No services have been added yet.
+                            </p>
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <div class="wedding-detail-actions">
+
+                    {% if perms.weddings.change_realwedding %}
+                        <a href="{% url 'weddings:real-wedding-edit' real_wedding.pk %}"
+                           class="wedding-edit-btn">
+                            EDIT WEDDING
+                        </a>
+                    {% endif %}
+
+                    {% if perms.weddings.delete_realwedding %}
+                        <a href="{% url 'weddings:real-wedding-delete' real_wedding.pk %}"
+                           class="wedding-delete-btn">
+                            DELETE WEDDING
+                        </a>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <section class="real-wedding-gallery">
+
+            <div class="real-gallery-heading">
+                <span class="section-subtitle">MOMENTS TO REMEMBER</span>
+                <h2>Wedding Gallery</h2>
+                <p>A collection of beautiful memories from their special day.</p>
+            </div>
+
+            {% if perms.weddings.add_galleryimage %}
+                <div class="real-gallery-add">
+                    <a href="{% url 'weddings:gallery-image-create' real_wedding.pk %}"
+                       class="wedding-create-btn">
+                        ADD PHOTO +
+                    </a>
+                </div>
+            {% endif %}
+
+            <div class="real-gallery-grid">
+
+                {% for photo in real_wedding.gallery_images.all %}
+
+                    <article class="real-gallery-card">
+
+                        <a href="{{ photo.image.url }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            <img src="{{ photo.image.url }}"
+                                 alt="{{ real_wedding }} wedding photo"
+                                 loading="lazy">
+
+                        </a>
+
+                        {% if perms.weddings.delete_galleryimage %}
+                            <div class="real-gallery-actions">
+                                <a href="{% url 'weddings:gallery-image-delete' photo.pk %}"
+                                   class="real-gallery-delete-btn">
+                                    <i class="bi bi-trash"></i>
+                                    DELETE PHOTO
+                                </a>
+                            </div>
+                        {% endif %}
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="real-gallery-empty">
+                        <i class="bi bi-images"></i>
+                        <p>No photos have been added to this gallery yet.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <div class="wedding-detail-back">
+            <a href="{% url 'weddings:real-wedding-list' %}">
+                ← BACK TO REAL WEDDINGS
+            </a>
+        </div>
+
+    </section>
+
+{% endblock %}

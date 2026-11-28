@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Real Wedding | Dream Weddings{% endblock %}
+
+{% block content %}
+
+    <section class="wedding-delete-section">
+
+        <div class="wedding-delete-container">
+
+        <span class="wedding-delete-label">
+            MANAGE YOUR WEDDING COLLECTION
+        </span>
+
+            <div class="wedding-delete-icon">
+                !
+            </div>
+
+            <h1>Delete Real Wedding?</h1>
+
+            <p class="wedding-delete-description">
+                Are you sure you want to delete the wedding of
+                <strong>{{ object }}</strong>?
+            </p>
+
+            <p class="wedding-delete-warning">
+                This action cannot be undone. The wedding story
+                and its associated gallery entries will be permanently removed.
+            </p>
+
+            <form method="POST" class="wedding-delete-form">
+
+                {% csrf_token %}
+
+
+                <div class="wedding-delete-actions">
+
+                    <button type="submit" class="wedding-confirm-delete">
+                        YES, DELETE WEDDING
+                    </button>
+
+                    <a href="{% url 'weddings:real-wedding-details' object.pk %}"
+                       class="wedding-cancel-delete">
+                        CANCEL
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+{% endblock %}

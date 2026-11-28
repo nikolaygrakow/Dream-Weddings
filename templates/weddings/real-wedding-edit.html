@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Real Wedding | Dream Weddings{% endblock %}
+
+{% block content %}
+
+    <section class="wedding-form-section">
+
+        <div class="wedding-form-header">
+            <span class="wedding-form-label">REFINE THEIR STORY</span>
+            <h1>Edit Real Wedding</h1>
+            <p>Update the details of this unforgettable celebration.</p>
+        </div>
+
+        <div class="wedding-form-container">
+
+            <div class="wedding-form-intro">
+                <span>THE REAL WEDDING COLLECTION</span>
+                <h2>{{ object }}</h2>
+                <p>Make the necessary changes below.</p>
+            </div>
+
+            <form method="POST" class="wedding-form" novalidate>
+
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+                {% for field in form %}
+
+                    {% if field.name != 'services' %}
+
+                        <p>
+                            {{ field.label_tag }}
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <span class="helptext">{{ field.help_text }}</span>
+                            {% endif %}
+
+                            {{ field.errors }}
+                        </p>
+
+                    {% endif %}
+
+                {% endfor %}
+
+                <div class="real-wedding-services">
+
+                    <h3>Wedding Services</h3>
+                    <p>Update the services used for this celebration.</p>
+
+                    {{ form.services.errors }}
+
+                    <div class="real-services-grid">
+
+                        {% for category, services in form.grouped_services.items %}
+
+                            <div class="real-services-category">
+
+                                <h4>{{ category }}</h4>
+
+                                {% for service in services %}
+
+                                    <label class="real-service-option">
+
+                                        <input type="checkbox"
+                                               name="services"
+                                               value="{{ service.pk }}"
+                                                {% if service.pk|stringformat:"s" in form.selected_services %}
+                                               checked
+                                                {% endif %}>
+
+                                        <span>{{ service }}</span>
+
+                                    </label>
+
+                                {% empty %}
+                                    <p>No services available.</p>
+                                {% endfor %}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <div class="wedding-form-actions">
+
+                    <button type="submit" class="wedding-form-submit">
+                        SAVE CHANGES →
+                    </button>
+
+                    <a href="{% url 'weddings:real-wedding-details' object.pk %}"
+                       class="wedding-form-cancel">
+                        CANCEL
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+{% endblock %}

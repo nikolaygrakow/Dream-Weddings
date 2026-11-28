@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Real Weddings | Dream Weddings{% endblock %}
+
+{% block content %}
+
+    <section class="weddings-header">
+        <span class="section-subtitle">REAL LOVE, REAL STORIES</span>
+        <h1>Real Weddings</h1>
+        <p>
+            Discover beautiful celebrations, unforgettable moments
+            and real love stories brought to life.
+        </p>
+    </section>
+
+    <section class="weddings-section">
+
+        <div class="weddings-container">
+
+            {% for real_wedding in real_weddings %}
+
+                <article class="wedding-card">
+
+                    <div class="wedding-image">
+                        {% with cover=real_wedding.gallery_images.first %}
+                            {% if cover %}
+                                <img src="{{ cover.image.url }}"
+                                     alt="{{ real_wedding }}">
+                            {% else %}
+                                <div class="real-wedding-placeholder">
+                                    <i class="bi bi-heart"></i>
+                                    <span>Beautiful moments coming soon</span>
+                                </div>
+                            {% endif %}
+                        {% endwith %}
+                    </div>
+
+                    <div class="wedding-card-content">
+
+                    <span class="wedding-card-label">
+                        A REAL LOVE STORY
+                    </span>
+
+                        <h2>{{ real_wedding }}</h2>
+
+                        <p class="real-wedding-location">
+                            <i class="bi bi-geo-alt"></i>
+                            {{ real_wedding.location }}
+                        </p>
+
+                        <p class="real-wedding-date">
+                            {{ real_wedding.wedding_date|date:"F j, Y" }}
+                        </p>
+
+                        <a href="{% url 'weddings:real-wedding-details' real_wedding.pk %}"
+                           class="wedding-details-btn">
+                            VIEW WEDDING →
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="weddings-empty">
+                    <h2>Beautiful Stories Are Coming Soon</h2>
+                    <p>Our real wedding collection is currently empty.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% if perms.weddings.add_realwedding %}
+            <div class="weddings-create">
+                <span class="section-subtitle">SHARE A LOVE STORY</span>
+                <h2>Every Wedding Has a Story</h2>
+                <p>Add another unforgettable celebration to our collection.</p>
+
+                <a href="{% url 'weddings:real-wedding-create' %}"
+                   class="wedding-create-btn">
+                    ADD REAL WEDDING →
+                </a>
+            </div>
+        {% endif %}
+
+    </section>
+
+{% endblock %}

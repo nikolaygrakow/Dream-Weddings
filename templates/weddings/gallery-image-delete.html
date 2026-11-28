@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Gallery Photo | Dream Weddings{% endblock %}
+
+{% block content %}
+
+    <section class="wedding-delete-section">
+
+        <div class="wedding-delete-container">
+
+        <span class="wedding-delete-label">
+            MANAGE YOUR WEDDING GALLERY
+        </span>
+
+            <div class="wedding-delete-icon">
+                !
+            </div>
+
+            <h1>Delete Wedding Photo?</h1>
+
+            <p class="wedding-delete-description">
+                Are you sure you want to remove this photo
+                from the wedding gallery of
+                <strong>{{ object.real_wedding }}</strong>?
+            </p>
+
+            <div class="gallery-delete-preview">
+                <img src="{{ object.image.url }}"
+                     alt="Wedding photo">
+            </div>
+
+            <p class="wedding-delete-warning">
+                This action cannot be undone.
+                The photo will be removed from the wedding gallery.
+            </p>
+
+            <form method="POST" class="wedding-delete-form">
+
+                {% csrf_token %}
+
+                <div class="wedding-delete-actions">
+
+                    <button type="submit" class="wedding-confirm-delete">
+                        YES, DELETE PHOTO
+                    </button>
+
+                    <a href="{% url 'weddings:real-wedding-details' object.real_wedding.pk %}"
+                       class="wedding-cancel-delete">
+                        CANCEL
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </section>
+
+{% endblock %}

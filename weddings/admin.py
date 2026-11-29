@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.utils.html import format_html
-from weddings.models import Wedding, Review
+from weddings.models import Wedding, Review, RealWedding, GalleryImage
 
 
 @admin.register(Wedding)
@@ -31,3 +31,24 @@ class ReviewAdmin(admin.ModelAdmin):
     search_fields = ['author__email', 'wedding__name']
     list_filter = ['rating', 'created_at']
     ordering = ['-created_at']
+
+
+@admin.register(RealWedding)
+class RealWeddingAdmin(admin.ModelAdmin):
+    list_display = ['bride_name', 'groom_name', 'wedding_date', 'location', 'created_at']
+    list_filter = ['wedding_date', 'created_at']
+    search_fields = ['bride_name', 'groom_name', 'location']
+    ordering = ['-wedding_date']
+    readonly_fields = ['created_at']
+    list_per_page = 20
+    filter_horizontal = ['services']
+    
+
+@admin.register(GalleryImage)
+class GalleryImageAdmin(admin.ModelAdmin):
+    list_display = ['id', 'real_wedding', 'uploaded_at']
+    list_filter = ['real_wedding', 'uploaded_at']
+    search_fields = ['real_wedding__bride_name', 'real_wedding__groom_name']
+    ordering = ['-uploaded_at']
+    readonly_fields = ['uploaded_at']
+    list_per_page = 20

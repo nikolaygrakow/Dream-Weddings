@@ -39,6 +39,7 @@ PROJECT_APPS = [
     'services',
     'accounts',
     'inquiries',
+    'api',
 ]
 
 INSTALLED_APPS = [
@@ -49,6 +50,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django.contrib.humanize',
+    'rest_framework',
 ] + PROJECT_APPS
 
 # Authentication

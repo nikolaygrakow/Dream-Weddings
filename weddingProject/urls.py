@@ -27,6 +27,7 @@ urlpatterns = [
     path('services/', include('services.urls')),
     path('accounts/', include('accounts.urls')),
     path('inquiries/', include('inquiries.urls')),
+    path('api/', include('api.urls')),
 ]
 
 if settings.DEBUG:

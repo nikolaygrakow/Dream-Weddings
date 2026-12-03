@@ -6,7 +6,7 @@ from django.contrib.messages.views import SuccessMessageMixin
 from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DetailView, UpdateView
-from accounts.utils import send_password_changed_email
+from accounts.tasks import send_password_changed_email_task
 from accounts.forms import WeddingUserCreationForm, WeddingUserEditForm
 
 
@@ -66,7 +66,7 @@ class WeddingPasswordChangeView(LoginRequiredMixin, PasswordChangeView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        send_password_changed_email(self.request.user)
+        send_password_changed_email_task.delay_on_commit(self.request.user.id)
         messages.success(self.request, "Your password has been changed successfully!")
         return response
 
@@ -85,7 +85,7 @@ class WeddingPasswordResetConfirmView(PasswordResetConfirmView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        send_password_changed_email(self.user)
+        send_password_changed_email_task.delay_on_commit(self.user.id)
         return response
 
 class WeddingPasswordResetCompleteView(PasswordResetCompleteView):

@@ -1,5 +1,3 @@
-from urllib.parse import uses_params
-
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.shortcuts import get_object_or_404, redirect
@@ -9,6 +7,7 @@ from django.views.generic import CreateView, ListView, DetailView
 
 from inquiries.forms import WeddingInquiryForm
 from inquiries.models import WeddingInquiry
+from inquiries.tasks import send_inquiry_status_email
 from weddings.models import Wedding
 
 
@@ -85,6 +84,7 @@ class WeddingInquiryStatusUpdateView(LoginRequiredMixin, PermissionRequiredMixin
         ) and inquiry.status == WeddingInquiry.StatusChoices.PENDING:
             inquiry.status = status
             inquiry.save(update_fields=['status'])
+            send_inquiry_status_email.delay_on_commit(inquiry.pk)
             messages.success(request, 'Inquiry status updated successfully!')
         else:
             messages.error(request, 'Invalid status update.')

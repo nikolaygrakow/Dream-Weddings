@@ -3858,3 +3858,238 @@ a.nav-real-weddings {
     text-underline-offset: 7px;
     text-decoration-thickness: 1px;
 }
+
+/* ===== RESPONSIVE NAVIGATION ===== */
+
+.nav-toggle,
+.nav-toggle-label {
+    display: none;
+}
+
+.nav-toggle-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+@media (max-width: 1200px) {
+
+    .navbar .container {
+        position: relative;
+        flex-wrap: wrap;
+    }
+
+    .nav-toggle {
+        display: block;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+    }
+
+    .nav-toggle-label {
+        display: block;
+        font-size: 32px;
+        color: #3C342E;
+        cursor: pointer;
+    }
+
+    .nav-toggle:focus-visible + .nav-toggle-label {
+        outline: 2px solid #A48B70;
+        outline-offset: 4px;
+    }
+
+    .navbar-logo {
+        width: 110px;
+    }
+
+    .nav-menu {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 24px;
+        padding: 25px 0;
+    }
+
+    .nav-toggle:checked ~ .nav-menu {
+        display: flex;
+    }
+
+    .nav-auth {
+        width: 100%;
+        flex-direction: column;
+        padding: 24px 0 0;
+        border-left: none;
+        border-top: 1px solid #D8CCBD;
+        overflow-wrap: anywhere;
+    }
+
+}
+
+/* ===== RESPONSIVE SERVICE CATEGORIES ===== */
+
+@media (max-width: 1024px) {
+    .services-categories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .services-categories-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== RESPONSIVE SERVICES BY CATEGORY ===== */
+
+@media (max-width: 1024px) {
+    .services-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .services-category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services-category-card {
+        padding: 28px 24px;
+        min-height: auto;
+    }
+
+    .services-category-card h2 {
+        font-size: 30px;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* ===== RESPONSIVE LAYOUT ===== */
+
+@media (max-width: 1024px) {
+
+    .weddings-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px;
+    }
+
+    .hero-content {
+        margin-left: 5%;
+        min-width: 0;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .hero-content {
+        width: 100%;
+        margin-left: 0;
+        padding: 40px 24px;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+
+    .hero-subtitle {
+        letter-spacing: 2px;
+    }
+
+    .services-grid,
+    .weddings-container,
+    .footer-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .wedding-card-content {
+        padding: 24px;
+    }
+
+    .footer-container {
+        text-align: center;
+    }
+
+    .footer-logo,
+    .footer-brand p,
+    .footer-links a {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+}
+
+/* ===== RESPONSIVE CONTACT PAGE ===== */
+
+@media (max-width: 900px) {
+    .contact-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-info,
+    .contact-form {
+        min-width: 0;
+    }
+
+    .contact-info p {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 600px) {
+    .contact-section {
+        padding: 60px 5%;
+    }
+
+    .contact-header h1 {
+        font-size: 44px;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 25px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        box-sizing: border-box;
+    }
+}
+
+/* ===== RESPONSIVE ABOUT PAGE ===== */
+
+@media (max-width: 600px) {
+
+    .about-section {
+        padding: 60px 5%;
+    }
+
+    .about-header {
+        margin-bottom: 40px;
+    }
+
+    .about-header h1 {
+        font-size: 44px;
+    }
+
+    .about-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .about-card {
+        padding: 30px 25px;
+    }
+
+    .about-card h2 {
+        font-size: 30px;
+    }
+
+}

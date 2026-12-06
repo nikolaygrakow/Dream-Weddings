@@ -4,69 +4,73 @@
 
 {% block content %}
 
-<section class="contact-section">
+    <section class="contact-section">
 
-    <div class="contact-header">
-        <span class="section-subtitle">WE'D LOVE TO HEAR FROM YOU</span>
-        <h1>Get In Touch</h1>
-        <p>
-            Have a question about our wedding packages or services?
-            We're here to help you find the information you need.
-        </p>
-    </div>
-
-    <div class="contact-container">
-
-        <div class="contact-info">
-            <h2>Contact Information</h2>
-
-            <p><strong>Email:</strong> contact@dreamweddings.example</p>
-            <p><strong>Phone:</strong> +359 2 555 0100</p>
-            <p><strong>Location:</strong> Sofia, Bulgaria</p>
+        <div class="contact-header">
+            <span class="section-subtitle">WE'D LOVE TO HEAR FROM YOU</span>
+            <h1>Get In Touch</h1>
+            <p>
+                Have a question about our wedding packages or services?
+                We're here to help you find the information you need.
+            </p>
         </div>
 
-        <div class="contact-form">
+        <div class="contact-container">
 
-            <div class="coming-soon">
-                <h3>Contact Form — Coming Soon</h3>
-                <p>
-                    This feature is currently under development
-                    and will be available in a future version.
-                </p>
+            <div class="contact-info">
+                <h2>Contact Information</h2>
+
+                <p><strong>Email:</strong> nnn979626@gmail.com</p>
+                <p><strong>Phone:</strong> +359 2 555 0100</p>
+                <p><strong>Location:</strong> Sofia, Bulgaria</p>
             </div>
 
-            <form>
-                <label for="name">Name</label>
-                <input
-                        type="text"
-                        id="name"
-                        placeholder="Your Name"
-                        disabled
-                >
+            <div class="contact-form">
 
-                <label for="email">Email</label>
-                <input
-                        type="email"
-                        id="email"
-                        placeholder="Your Email"
-                        disabled
-                >
+                <form method="post">
+                    {% csrf_token %}
 
-                <label for="message">Message</label>
-                <textarea
-                        id="message"
-                        rows="6"
-                        placeholder="Write your message..."
-                        disabled
-                ></textarea>
+                    <label for="name">Name</label>
+                    <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Your Name"
+                            value="{{ form.name.value|default_if_none:'' }}"
+                            maxlength="100"
+                            required
+                    >
+                    {{ form.name.errors }}
 
-                <button type="button" disabled>
-                    Send Message
-                </button>
-            </form>
+                    <label for="email">Email</label>
+                    <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Your Email"
+                            value="{{ form.email.value|default_if_none:'' }}"
+                            required
+                    >
+                    {{ form.email.errors }}
 
+                    <label for="message">Message</label>
+                    <textarea
+                            id="message"
+                            name="message"
+                            rows="6"
+                            placeholder="Write your message..."
+                            maxlength="2000"
+                            required
+                    >{{ form.message.value|default_if_none:'' }}</textarea>
+                    {{ form.message.errors }}
+
+                    <button type="submit">
+                        Send Message
+                    </button>
+                </form>
+
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
 {% endblock %}

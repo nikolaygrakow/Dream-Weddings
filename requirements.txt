@@ -10,6 +10,7 @@ click-repl==0.4.1
 Django==6.1.1
 django-ratelimit==4.1.0
 djangorestframework==3.18.3
+gunicorn==27.0.1
 kombu==5.7.0
 model-bakery==1.25.0
 packaging==26.3

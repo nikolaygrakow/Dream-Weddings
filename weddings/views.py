@@ -1,6 +1,8 @@
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin, UserPassesTestMixin
 from django.db.models import Avg
-from django.shortcuts import get_object_or_404
+from django.db.models.deletion import ProtectedError
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
@@ -63,6 +65,14 @@ class WeddingDeleteView(PermissionRequiredMixin, DeleteView):
         context = super().get_context_data(**kwargs)
         context['form'] = WeddingDeleteForm(instance=self.object)
         return context
+
+    def form_valid(self, form):
+        try:
+            return super().form_valid(form)
+        except ProtectedError:
+            messages.error(self.request, "Cannot delete this wedding package because it has associated inquiries.")
+            return redirect('weddings:details', pk=self.object.pk)
+
 
 class ReviewCreateView(LoginRequiredMixin, CreateView):
     model = Review

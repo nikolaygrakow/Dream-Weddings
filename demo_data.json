@@ -1,5 +1,101 @@
 [
   {
+    "model": "auth.group",
+    "fields": {
+      "name": "ServiceManagers",
+      "permissions": [
+        [
+          "add_service",
+          "services",
+          "service"
+        ],
+        [
+          "change_service",
+          "services",
+          "service"
+        ],
+        [
+          "delete_service",
+          "services",
+          "service"
+        ],
+        [
+          "view_service",
+          "services",
+          "service"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "auth.group",
+    "fields": {
+      "name": "WeddingManagers",
+      "permissions": [
+        [
+          "add_wedding",
+          "weddings",
+          "wedding"
+        ],
+        [
+          "change_wedding",
+          "weddings",
+          "wedding"
+        ],
+        [
+          "delete_wedding",
+          "weddings",
+          "wedding"
+        ],
+        [
+          "view_wedding",
+          "weddings",
+          "wedding"
+        ],
+        [
+          "add_realwedding",
+          "weddings",
+          "realwedding"
+        ],
+        [
+          "change_realwedding",
+          "weddings",
+          "realwedding"
+        ],
+        [
+          "delete_realwedding",
+          "weddings",
+          "realwedding"
+        ],
+        [
+          "view_realwedding",
+          "weddings",
+          "realwedding"
+        ],
+        [
+          "add_galleryimage",
+          "weddings",
+          "galleryimage"
+        ],
+        [
+          "change_galleryimage",
+          "weddings",
+          "galleryimage"
+        ],
+        [
+          "delete_galleryimage",
+          "weddings",
+          "galleryimage"
+        ],
+        [
+          "view_galleryimage",
+          "weddings",
+          "galleryimage"
+        ]
+      ]
+    }
+  },
+  {
     "model": "services.service",
     "pk": 1,
     "fields": {
@@ -133,6 +229,272 @@
         5,
         7
       ]
+    }
+  },
+  {
+    "model": "accounts.weddinguser",
+    "pk": 101,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$ee8e3928ab93ab150a75e4509ef239ce$AQqOsctifjOvez0VoqhzBTn3oo1Z9FgDEyZewv+qceg=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "Emma",
+      "last_name": "Wilson",
+      "email": "emma@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-09-01T10:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.weddinguser",
+    "pk": 102,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$edf93c4e7a27c339e3cfea3dbd55e40a$cQJru2zBEGBHAVe+5tl5yc9oo9SgPqC0bG0S7jLfLzg=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "Daniel",
+      "last_name": "Brown",
+      "email": "daniel@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-09-01T10:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "accounts.weddinguser",
+    "pk": 103,
+    "fields": {
+      "password": "pbkdf2_sha256$1200000$078ea095180a6b480aa05006a315a9db$d0c12IHgcXb8K7ow/MPwn5raGDcegwPs+Q9Ri7QW53I=",
+      "last_login": null,
+      "is_superuser": false,
+      "first_name": "Alex",
+      "last_name": "Morgan",
+      "email": "manager@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-09-01T10:00:00Z",
+      "groups": [
+        [
+          "ServiceManagers"
+        ],
+        [
+          "WeddingManagers"
+        ]
+      ],
+      "user_permissions": [
+        [
+          "view_weddinginquiry",
+          "inquiries",
+          "weddinginquiry"
+        ],
+        [
+          "change_weddinginquiry",
+          "inquiries",
+          "weddinginquiry"
+        ]
+      ]
+    }
+  },
+  {
+    "model": "weddings.review",
+    "pk": 101,
+    "fields": {
+      "author": 101,
+      "wedding": 1,
+      "rating": 5,
+      "comment": "A beautiful and intimate celebration. The photography and music were exactly what we hoped for.",
+      "created_at": "2026-10-11T12:00:00Z"
+    }
+  },
+  {
+    "model": "weddings.review",
+    "pk": 102,
+    "fields": {
+      "author": 102,
+      "wedding": 1,
+      "rating": 4,
+      "comment": "A lovely package for a smaller wedding. We appreciated the friendly team and clear communication.",
+      "created_at": "2026-10-12T12:00:00Z"
+    }
+  },
+  {
+    "model": "weddings.review",
+    "pk": 103,
+    "fields": {
+      "author": 101,
+      "wedding": 2,
+      "rating": 5,
+      "comment": "The floral decorations were stunning, and the whole celebration felt effortless.",
+      "created_at": "2026-10-13T12:00:00Z"
+    }
+  },
+  {
+    "model": "weddings.review",
+    "pk": 104,
+    "fields": {
+      "author": 102,
+      "wedding": 2,
+      "rating": 4,
+      "comment": "Great balance of elegance and value. The entertainment kept everyone dancing.",
+      "created_at": "2026-10-14T12:00:00Z"
+    }
+  },
+  {
+    "model": "weddings.review",
+    "pk": 105,
+    "fields": {
+      "author": 102,
+      "wedding": 3,
+      "rating": 5,
+      "comment": "An unforgettable experience. The cinematic wedding film and exquisite decorations exceeded our expectations.",
+      "created_at": "2026-10-15T12:00:00Z"
+    }
+  },
+  {
+    "model": "inquiries.weddinginquiry",
+    "pk": 101,
+    "fields": {
+      "user": 101,
+      "wedding": 2,
+      "status": "pending",
+      "bride_name": "Emma Wilson",
+      "groom_name": "James Taylor",
+      "wedding_date": "2027-06-12",
+      "location": "Sofia",
+      "guest_count": 100,
+      "message": "We would love an outdoor ceremony with soft pastel flowers. Is the package available for our date?",
+      "created_at": "2026-12-01T10:00:00Z"
+    }
+  },
+  {
+    "model": "inquiries.weddinginquiry",
+    "pk": 102,
+    "fields": {
+      "user": 102,
+      "wedding": 3,
+      "status": "pending",
+      "bride_name": "Olivia Davis",
+      "groom_name": "Daniel Brown",
+      "wedding_date": "2027-08-21",
+      "location": "Varna",
+      "guest_count": 150,
+      "message": "We are planning a seaside wedding and would like to discuss cinematic videography.",
+      "created_at": "2026-12-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "inquiries.weddinginquiry",
+    "pk": 103,
+    "fields": {
+      "user": 101,
+      "wedding": 1,
+      "status": "approved",
+      "bride_name": "Emma Wilson",
+      "groom_name": "James Taylor",
+      "wedding_date": "2027-05-15",
+      "location": "Plovdiv",
+      "guest_count": 65,
+      "message": "We prefer an intimate garden celebration with natural photography.",
+      "created_at": "2026-12-03T10:00:00Z"
+    }
+  },
+  {
+    "model": "inquiries.weddinginquiry",
+    "pk": 104,
+    "fields": {
+      "user": 102,
+      "wedding": 2,
+      "status": "approved",
+      "bride_name": "Olivia Davis",
+      "groom_name": "Daniel Brown",
+      "wedding_date": "2027-07-10",
+      "location": "Burgas",
+      "guest_count": 110,
+      "message": "We would like elegant floral decorations and music for an evening reception.",
+      "created_at": "2026-12-04T10:00:00Z"
+    }
+  },
+  {
+    "model": "inquiries.weddinginquiry",
+    "pk": 105,
+    "fields": {
+      "user": 101,
+      "wedding": 3,
+      "status": "rejected",
+      "bride_name": "Emma Wilson",
+      "groom_name": "James Taylor",
+      "wedding_date": "2027-09-04",
+      "location": "Sofia",
+      "guest_count": 180,
+      "message": "We are interested in a luxury ballroom reception with a live DJ.",
+      "created_at": "2026-12-05T10:00:00Z"
+    }
+  },
+  {
+    "model": "inquiries.weddinginquiry",
+    "pk": 106,
+    "fields": {
+      "user": 102,
+      "wedding": 1,
+      "status": "rejected",
+      "bride_name": "Olivia Davis",
+      "groom_name": "Daniel Brown",
+      "wedding_date": "2027-06-19",
+      "location": "Veliko Tarnovo",
+      "guest_count": 70,
+      "message": "We are considering a small countryside wedding and would like more information.",
+      "created_at": "2026-12-06T10:00:00Z"
+    }
+  },
+  {
+    "model": "weddings.realwedding",
+    "pk": 2,
+    "fields": {
+      "bride_name": "Наталия",
+      "groom_name": "Николай",
+      "description": "WeddingTIME",
+      "wedding_date": "2026-06-17",
+      "location": "Villa Ekaterina",
+      "created_at": "2026-11-28T23:50:14.229Z",
+      "services": [
+        2,
+        4,
+        5,
+        7,
+        8
+      ]
+    }
+  },
+  {
+    "model": "weddings.galleryimage",
+    "pk": 9,
+    "fields": {
+      "image": "gallery_images/БС_Наталия_Николаи-35_FZ1H5P5.jpg",
+      "uploaded_at": "2026-11-28T23:57:55.024Z",
+      "real_wedding": 2
+    }
+  },
+  {
+    "model": "weddings.galleryimage",
+    "pk": 13,
+    "fields": {
+      "image": "gallery_images/БС_Наталия_Николаи-142.jpg",
+      "uploaded_at": "2026-11-28T23:59:04.089Z",
+      "real_wedding": 2
+    }
+  },
+  {
+    "model": "weddings.galleryimage",
+    "pk": 14,
+    "fields": {
+      "image": "gallery_images/БС_Наталия_Николаи-38.jpg",
+      "uploaded_at": "2026-11-28T23:59:53.950Z",
+      "real_wedding": 2
     }
   }
 ]
